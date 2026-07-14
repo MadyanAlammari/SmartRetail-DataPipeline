@@ -1,0 +1,301 @@
+return_id,order_id,reason
+1,1035,Customer Changed Mind
+2,775,Customer Changed Mind
+3,1861,Late Delivery
+4,3748,Customer Changed Mind
+5,911,Customer Changed Mind
+6,986,Wrong Item
+7,4510,Customer Changed Mind
+8,2423,Defective Product
+9,2848,Customer Changed Mind
+10,2516,Damaged
+11,3708,Wrong Item
+12,3574,Customer Changed Mind
+13,4533,Wrong Item
+14,680,Defective Product
+15,4135,Defective Product
+16,1496,Wrong Item
+17,3257,Damaged
+18,4186,Defective Product
+19,1597,Late Delivery
+20,1161,Defective Product
+21,1818,Customer Changed Mind
+22,137,Damaged
+23,1628,Defective Product
+24,2900,Wrong Item
+25,4306,Customer Changed Mind
+26,4923,Defective Product
+27,1244,Wrong Item
+28,4612,Late Delivery
+29,4347,Customer Changed Mind
+30,4302,Defective Product
+31,385,Damaged
+32,4368,Late Delivery
+33,2971,Defective Product
+34,4420,Late Delivery
+35,1888,Late Delivery
+36,4349,Defective Product
+37,1367,Late Delivery
+38,3068,Damaged
+39,1301,Wrong Item
+40,821,Damaged
+41,1357,Defective Product
+42,1854,Late Delivery
+43,1246,Defective Product
+44,4431,Damaged
+45,4995,Customer Changed Mind
+46,3474,Late Delivery
+47,1657,Wrong Item
+48,2281,Damaged
+49,401,Customer Changed Mind
+50,3284,Damaged
+51,2429,Customer Changed Mind
+52,3194,Defective Product
+53,4275,Customer Changed Mind
+54,3451,Damaged
+55,3904,Defective Product
+56,3834,Late Delivery
+57,2638,Late Delivery
+58,1116,Wrong Item
+59,2458,Late Delivery
+60,3,Wrong Item
+61,614,Late Delivery
+62,2059,Customer Changed Mind
+63,4553,Defective Product
+64,2553,Customer Changed Mind
+65,1711,Customer Changed Mind
+66,4866,Wrong Item
+67,548,Defective Product
+68,486,Defective Product
+69,3362,Late Delivery
+70,1150,Wrong Item
+71,1178,Defective Product
+72,3940,Defective Product
+73,1313,Customer Changed Mind
+74,1987,Damaged
+75,3206,Defective Product
+76,1307,Damaged
+77,3433,Customer Changed Mind
+78,3204,Defective Product
+79,4845,Damaged
+80,1585,Damaged
+81,2037,Defective Product
+82,2871,Damaged
+83,578,Defective Product
+84,2263,Late Delivery
+85,1151,Wrong Item
+86,3289,Wrong Item
+87,1012,Wrong Item
+88,4800,Defective Product
+89,1687,Wrong Item
+90,3633,Wrong Item
+91,1167,Damaged
+92,2257,Late Delivery
+93,2683,Damaged
+94,89,Customer Changed Mind
+95,961,Damaged
+96,4265,Damaged
+97,2550,Late Delivery
+98,4295,Defective Product
+99,841,Late Delivery
+100,4903,Late Delivery
+101,3860,Late Delivery
+102,1903,Late Delivery
+103,3591,Wrong Item
+104,2448,Customer Changed Mind
+105,1023,Wrong Item
+106,4434,Damaged
+107,4998,Customer Changed Mind
+108,3723,Customer Changed Mind
+109,1259,Wrong Item
+110,577,Late Delivery
+111,2797,Customer Changed Mind
+112,2230,Late Delivery
+113,336,Damaged
+114,3126,Wrong Item
+115,2093,Customer Changed Mind
+116,925,Late Delivery
+117,3822,Wrong Item
+118,3490,Wrong Item
+119,4793,Customer Changed Mind
+120,1380,Damaged
+121,3992,Customer Changed Mind
+122,2385,Late Delivery
+123,1841,Damaged
+124,4284,Defective Product
+125,845,Customer Changed Mind
+126,726,Damaged
+127,4943,Defective Product
+128,4908,Damaged
+129,1977,Defective Product
+130,4052,Damaged
+131,3543,Customer Changed Mind
+132,3455,Damaged
+133,465,Wrong Item
+134,862,Damaged
+135,2296,Defective Product
+136,2260,Damaged
+137,2062,Damaged
+138,4161,Customer Changed Mind
+139,2694,Late Delivery
+140,3438,Customer Changed Mind
+141,2922,Damaged
+142,681,Defective Product
+143,106,Defective Product
+144,829,Customer Changed Mind
+145,3978,Damaged
+146,1989,Wrong Item
+147,4799,Wrong Item
+148,4055,Defective Product
+149,1814,Late Delivery
+150,4843,Wrong Item
+151,3554,Defective Product
+152,2178,Wrong Item
+153,852,Customer Changed Mind
+154,3997,Damaged
+155,4594,Wrong Item
+156,4970,Defective Product
+157,4634,Customer Changed Mind
+158,3079,Defective Product
+159,4252,Wrong Item
+160,3135,Late Delivery
+161,345,Wrong Item
+162,4929,Defective Product
+163,884,Wrong Item
+164,4837,Late Delivery
+165,808,Damaged
+166,4716,Defective Product
+167,778,Damaged
+168,963,Defective Product
+169,1955,Damaged
+170,2955,Customer Changed Mind
+171,4753,Customer Changed Mind
+172,4947,Damaged
+173,3456,Customer Changed Mind
+174,3226,Wrong Item
+175,327,Defective Product
+176,2846,Defective Product
+177,3607,Wrong Item
+178,3775,Damaged
+179,4697,Late Delivery
+180,4283,Wrong Item
+181,306,Defective Product
+182,3267,Wrong Item
+183,3538,Defective Product
+184,211,Customer Changed Mind
+185,1770,Late Delivery
+186,4645,Defective Product
+187,1481,Late Delivery
+188,198,Late Delivery
+189,2695,Damaged
+190,810,Defective Product
+191,2395,Damaged
+192,3377,Customer Changed Mind
+193,233,Wrong Item
+194,3741,Customer Changed Mind
+195,2077,Wrong Item
+196,2938,Wrong Item
+197,2819,Late Delivery
+198,2887,Wrong Item
+199,2038,Late Delivery
+200,2267,Damaged
+201,3654,Customer Changed Mind
+202,392,Damaged
+203,2659,Late Delivery
+204,3754,Defective Product
+205,2156,Damaged
+206,1316,Defective Product
+207,1716,Damaged
+208,4576,Customer Changed Mind
+209,4484,Defective Product
+210,2637,Defective Product
+211,3288,Defective Product
+212,2856,Defective Product
+213,1410,Defective Product
+214,4095,Late Delivery
+215,729,Defective Product
+216,2735,Wrong Item
+217,2882,Customer Changed Mind
+218,4410,Customer Changed Mind
+219,1865,Wrong Item
+220,2594,Late Delivery
+221,2506,Wrong Item
+222,830,Customer Changed Mind
+223,741,Late Delivery
+224,3327,Late Delivery
+225,2564,Late Delivery
+226,4074,Late Delivery
+227,1526,Damaged
+228,3136,Late Delivery
+229,2169,Damaged
+230,3977,Late Delivery
+231,2873,Damaged
+232,2761,Customer Changed Mind
+233,3587,Defective Product
+234,2962,Late Delivery
+235,1305,Defective Product
+236,1381,Late Delivery
+237,2645,Customer Changed Mind
+238,131,Late Delivery
+239,914,Customer Changed Mind
+240,1555,Damaged
+241,4767,Defective Product
+242,2544,Damaged
+243,4147,Wrong Item
+244,4592,Damaged
+245,2427,Customer Changed Mind
+246,4587,Defective Product
+247,1458,Defective Product
+248,3261,Defective Product
+249,623,Wrong Item
+250,765,Customer Changed Mind
+251,742,Damaged
+252,4899,Defective Product
+253,3315,Damaged
+254,2158,Damaged
+255,1195,Customer Changed Mind
+256,2787,Late Delivery
+257,4365,Wrong Item
+258,2899,Customer Changed Mind
+259,3251,Defective Product
+260,1090,Damaged
+261,3156,Late Delivery
+262,849,Defective Product
+263,2408,Defective Product
+264,4671,Wrong Item
+265,674,Defective Product
+266,2653,Customer Changed Mind
+267,1842,Damaged
+268,3626,Wrong Item
+269,335,Damaged
+270,2015,Late Delivery
+271,4490,Wrong Item
+272,1270,Wrong Item
+273,2243,Customer Changed Mind
+274,216,Damaged
+275,4051,Wrong Item
+276,1839,Late Delivery
+277,1794,Wrong Item
+278,2010,Defective Product
+279,1851,Defective Product
+280,3608,Damaged
+281,1191,Damaged
+282,102,Late Delivery
+283,2432,Wrong Item
+284,1997,Damaged
+285,171,Customer Changed Mind
+286,3959,Damaged
+287,3596,Wrong Item
+288,3396,Customer Changed Mind
+289,4558,Wrong Item
+290,4516,Late Delivery
+291,4654,Wrong Item
+292,1575,Customer Changed Mind
+293,3378,Late Delivery
+294,1525,Damaged
+295,4249,Wrong Item
+296,4759,Wrong Item
+297,3274,Defective Product
+298,4715,Wrong Item
+299,3172,Defective Product
+300,2143,Customer Changed Mind

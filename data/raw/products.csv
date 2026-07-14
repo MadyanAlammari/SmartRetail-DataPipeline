@@ -1,0 +1,24 @@
+product_id,product_name,category,price
+1,MacBook Air,Laptop,4654
+2,Dell XPS,Laptop,5753
+3,HP Spectre,Laptop,2275
+4,Lenovo ThinkPad,Laptop,1174
+5,ASUS Zenbook,Laptop,944
+6,iPhone 15,Phone,5093
+7,Galaxy S24,Phone,6119
+8,Pixel 8,Phone,4857
+9,Honor 200,Phone,2010
+10,Xiaomi 14,Phone,2036
+11,iPad Air,Tablet,465
+12,Galaxy Tab S9,Tablet,5537
+13,Huawei MatePad,Tablet,4400
+14,Lenovo Tab,Tablet,1898
+15,Keyboard,Accessory,5276
+16,Mouse,Accessory,1957
+17,Headset,Accessory,480
+18,Power Bank,Accessory,870
+19,Charger,Accessory,3435
+20,LG UltraWide,Monitor,2755
+21,Dell 27,Monitor,5926
+22,Samsung Odyssey,Monitor,3919
+23,ASUS ProArt,Monitor,873

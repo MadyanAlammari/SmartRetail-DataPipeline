@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+
+# SQLite
+*.db-journal
+
+# Virtual Environment
+.venv/
+venv/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
