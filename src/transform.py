@@ -1,128 +1,41 @@
-from pathlib import Path
+import json
 import pandas as pd
+from .config import PROCESSED_PATH, SCHEMA
+from .validate import validate_data
 
-PROCESSED_PATH = Path("data/processed")
-PROCESSED_PATH.mkdir(parents=True, exist_ok=True)
-
-
-def transform_data(datasets):
-
-    print("\nStarting Data Transformation...\n")
-
-    transformed = {}
-
-    # ==============================
-    # Customers
-    # ==============================
-
-    customers = datasets["customers"].copy()
-
-    before = len(customers)
-
-    customers = customers.drop_duplicates()
-
-    customers = customers.dropna()
-
-    customers["registration_date"] = pd.to_datetime(
-        customers["registration_date"]
-    )
-
-    customers.to_csv(
-        PROCESSED_PATH / "customers.csv",
-        index=False
-    )
-
-    print(f"Customers : {before} -> {len(customers)}")
-
-    transformed["customers"] = customers
-
-    # ==============================
-    # Products
-    # ==============================
-
-    products = datasets["products"].copy()
-
-    before = len(products)
-
-    products = products.drop_duplicates()
-
-    products = products.dropna()
-
-    products = products[products["price"] > 0]
-
-    products.to_csv(
-        PROCESSED_PATH / "products.csv",
-        index=False
-    )
-
-    print(f"Products : {before} -> {len(products)}")
-
-    transformed["products"] = products
-
-    # ==============================
-    # Orders
-    # ==============================
-
-    orders = datasets["orders"].copy()
-
-    before = len(orders)
-
-    duplicate_count = orders.duplicated().sum()
-
-    orders = orders.drop_duplicates()
-
-    missing_count = orders["customer_id"].isnull().sum()
-
-    orders = orders.dropna(subset=["customer_id"])
-
-    negative_count = (orders["quantity"] <= 0).sum()
-
-    orders = orders[orders["quantity"] > 0]
-
-    orders["customer_id"] = orders["customer_id"].astype(int)
-
-    orders["order_date"] = pd.to_datetime(
-        orders["order_date"]
-    )
-
-    orders = orders.sort_values("order_date")
-
-    orders.to_csv(
-        PROCESSED_PATH / "orders.csv",
-        index=False
-    )
-
-    print(f"\nOrders Report")
-    print("-" * 30)
-    print(f"Before Cleaning : {before}")
-    print(f"Duplicates Removed : {duplicate_count}")
-    print(f"Missing Customers : {missing_count}")
-    print(f"Negative Quantity : {negative_count}")
-    print(f"After Cleaning : {len(orders)}")
-
-    transformed["orders"] = orders
-
-    # ==============================
-    # Returns
-    # ==============================
-
-    returns = datasets["returns"].copy()
-
-    before = len(returns)
-
-    returns = returns.drop_duplicates()
-
-    returns = returns.dropna()
-
-    returns.to_csv(
-        PROCESSED_PATH / "returns.csv",
-        index=False
-    )
-
-    print(f"\nReturns : {before} -> {len(returns)}")
-
-    transformed["returns"] = returns
-
-    print("\nTransformation Completed Successfully.\n")
-
-    return transformed
+def transform_data(datasets, processed_path=PROCESSED_PATH):
+    profile = validate_data(datasets)
+    cleaned = {}
+    for name, columns in SCHEMA.items():
+        df = datasets[name][columns].copy().drop_duplicates()
+        numeric = [c for c in columns if c.endswith('_id') or c in ['quantity', 'price']]
+        for column in numeric:
+            df[column] = pd.to_numeric(df[column], errors='coerce')
+            if column.endswith('_id') or column == 'quantity':
+                df.loc[df[column].mod(1).ne(0), column] = float('nan')
+            df.loc[df[column].le(0), column] = float('nan')
+        for column in [c for c in columns if c.endswith('_date')]:
+            df[column] = pd.to_datetime(df[column], errors='coerce').dt.strftime('%Y-%m-%d')
+        df = df.dropna(subset=columns)
+        key = columns[0]
+        if df[key].duplicated().any():
+            raise ValueError(name + ': conflicting rows for primary key ' + key)
+        for column in numeric:
+            if column != 'price':
+                df[column] = df[column].astype('int64')
+        cleaned[name] = df
+    orders = cleaned['orders']
+    valid_orders = orders.customer_id.isin(cleaned['customers'].customer_id) & orders.product_id.isin(cleaned['products'].product_id)
+    profile['orders']['orphan_rows_removed'] = int((~valid_orders).sum())
+    cleaned['orders'] = orders[valid_orders].sort_values('order_date').copy()
+    returns = cleaned['returns']
+    valid_returns = returns.order_id.isin(cleaned['orders'].order_id)
+    profile['returns']['orphan_rows_removed'] = int((~valid_returns).sum())
+    cleaned['returns'] = returns[valid_returns].copy()
+    processed_path.mkdir(parents=True, exist_ok=True)
+    for name, df in cleaned.items():
+        profile[name]['output_rows'] = len(df)
+        profile[name]['rows_removed'] = profile[name]['rows'] - len(df)
+        df.to_csv(processed_path / (name + '.csv'), index=False)
+    (processed_path / 'quality_report.json').write_text(json.dumps(profile, indent=2), encoding='utf-8')
+    return cleaned

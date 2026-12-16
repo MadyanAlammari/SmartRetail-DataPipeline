@@ -13,7 +13,7 @@ fake = Faker()
 random.seed(42)
 Faker.seed(42)
 
-RAW_PATH = Path("data/raw")
+from src.config import RAW_DATA_PATH as RAW_PATH
 RAW_PATH.mkdir(parents=True, exist_ok=True)
 
 CITIES = [

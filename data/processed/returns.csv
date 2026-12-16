@@ -257,7 +257,6 @@ return_id,order_id,reason
 256,2787,Late Delivery
 257,4365,Wrong Item
 258,2899,Customer Changed Mind
-259,3251,Defective Product
 260,1090,Damaged
 261,3156,Late Delivery
 262,849,Defective Product

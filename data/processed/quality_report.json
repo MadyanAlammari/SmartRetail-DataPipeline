@@ -1,0 +1,54 @@
+{
+  "customers": {
+    "rows": 1000,
+    "exact_duplicate_rows": 0,
+    "missing_values": {
+      "customer_id": 0,
+      "full_name": 0,
+      "email": 0,
+      "city": 0,
+      "gender": 0,
+      "registration_date": 0
+    },
+    "output_rows": 1000,
+    "rows_removed": 0
+  },
+  "products": {
+    "rows": 23,
+    "exact_duplicate_rows": 0,
+    "missing_values": {
+      "product_id": 0,
+      "product_name": 0,
+      "category": 0,
+      "price": 0
+    },
+    "output_rows": 23,
+    "rows_removed": 0
+  },
+  "orders": {
+    "rows": 5050,
+    "exact_duplicate_rows": 49,
+    "missing_values": {
+      "order_id": 0,
+      "customer_id": 40,
+      "product_id": 0,
+      "quantity": 0,
+      "order_date": 0
+    },
+    "orphan_rows_removed": 0,
+    "output_rows": 4941,
+    "rows_removed": 109
+  },
+  "returns": {
+    "rows": 300,
+    "exact_duplicate_rows": 0,
+    "missing_values": {
+      "return_id": 0,
+      "order_id": 0,
+      "reason": 0
+    },
+    "orphan_rows_removed": 1,
+    "output_rows": 299,
+    "rows_removed": 1
+  }
+}

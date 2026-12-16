@@ -1,76 +1,12 @@
--- ==========================================================
--- Smart Retail Data Pipeline
--- SQL Analysis Queries
--- Author: Madyan Alammari
--- ==========================================================
-
-
-/*
-==============================================================
-KPI 01 - Total Customers
-Description:
-Returns the total number of customers.
-==============================================================
-*/
-
-SELECT COUNT(*) AS total_customers
-FROM customers;
-
-
-
-/*
-==============================================================
-KPI 02 - Total Orders
-Description:
-Returns the total number of orders.
-==============================================================
-*/
-
-SELECT COUNT(*) AS total_orders
-FROM orders;
-
-
-
-/*
-==============================================================
-KPI 03 - Total Products
-Description:
-Returns the total number of products.
-==============================================================
-*/
-
-SELECT COUNT(*) AS total_products
-FROM products;
-
-
-
-/*
-==============================================================
-KPI 04 - Total Returns
-Description:
-Returns the total number of returned orders.
-==============================================================
-*/
-
-SELECT COUNT(*) AS total_returns
-FROM returns;
-
-
-
-/*
-==============================================================
-Sales 01 - Top Selling Products
-Description:
-Returns the top 10 products by quantity sold.
-==============================================================
-*/
-
-SELECT
-    p.product_name,
-    SUM(o.quantity) AS total_quantity_sold
-FROM orders o
-JOIN products p
-    ON o.product_id = p.product_id
-GROUP BY p.product_name
-ORDER BY total_quantity_sold DESC
-LIMIT 10;
+-- Synthetic retail analysis. Revenue uses generated product prices; returns assume full orders.
+SELECT COUNT(*) AS total_customers FROM customers;
+SELECT COUNT(*) AS total_orders FROM orders;
+SELECT COUNT(*) AS total_products FROM products;
+SELECT COUNT(*) AS total_returns FROM returns;
+SELECT SUM(gross_revenue) AS gross_revenue FROM order_sales;
+SELECT product_name, SUM(quantity) AS quantity_sold FROM order_sales GROUP BY product_id, product_name ORDER BY quantity_sold DESC LIMIT 10;
+SELECT category, SUM(gross_revenue) AS gross_revenue FROM order_sales GROUP BY category ORDER BY gross_revenue DESC;
+SELECT * FROM monthly_sales ORDER BY month;
+SELECT customer_id, SUM(gross_revenue) AS gross_revenue FROM order_sales GROUP BY customer_id ORDER BY gross_revenue DESC LIMIT 10;
+SELECT city, COUNT(*) AS orders FROM order_sales GROUP BY city ORDER BY orders DESC;
+SELECT reason, COUNT(*) AS returned_orders FROM returns GROUP BY reason ORDER BY returned_orders DESC;
